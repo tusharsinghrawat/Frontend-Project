@@ -1,0 +1,423 @@
+/* Google Font Import */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+
+  /* Global Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #0e0e0e;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+
+   /* Navbar Section */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f39c12;
+  padding: 1rem 2rem;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: #000;
+}
+
+.menu-btn {
+  display: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+}
+
+
+   /* Hero Section */
+
+.home {
+  display: flex;
+  flex-direction: column;  /* Stack logo or text and image */
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 2rem 2rem;
+  background: linear-gradient(135deg, #111, #222);
+  text-align: center;
+}
+
+.hero-logo img {
+  width: 120px; /* thoda bada logo */
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.home-content h1 {
+  font-size: 2.8rem;
+  color: #f39c12;
+  margin-bottom: 1rem;
+}
+
+.home-content p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.home-content .btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+
+/* Hero Image */
+
+.home-right {
+  margin-top: 2rem;
+}
+
+.hero-img {
+  width: 80%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 10px;
+}
+
+
+   /* Responsive */
+
+@media (max-width: 768px) {
+  .home-content h1 {
+    font-size: 2rem;
+  }
+
+  .home-content p {
+    font-size: 1rem;
+  }
+
+  .hero-img {
+    width: 100%;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: -100%;
+    flex-direction: column;
+    background: #f39c12;
+    width: 200px;
+    transition: right 0.3s;
+    padding: 1rem 0;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+
+/* Hero Button */
+
+.btn {
+  margin: 5px;
+  padding: 5px;
+  background: #f39c12;
+  color: #000;
+  transition: 0.3s;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.btn:hover {
+  background: #fff;
+}
+
+ /* Search Box */
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.search-box input {
+  width: 300px;
+  padding: 0.7rem 1rem;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  background: #1c1c1c;
+  color: white;
+}
+
+.search-box i {
+  position: absolute;
+  right: calc(50% - 140px);
+  color: #f39c12;
+}
+
+/* Bikes & Helmet Section */
+
+.bikes,
+.helmets {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #f39c12;
+}
+
+/* Containers */
+
+.bike-container,
+.helmet-container {
+  display: grid;
+  gap: 2rem; /* increased spacing between bikes */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  justify-items: center;
+  align-items: stretch;
+  padding: 0 1rem;
+}
+
+/* Cards */
+
+.bike-card,
+.helmet-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #1c1c1c;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: 0.4s ease;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+}
+
+.bike-card img,
+.helmet-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.bike-card h3,
+.helmet-card h3 {
+  color: #f39c12;
+  margin-bottom: 0.5rem;
+}
+
+.bike-card.show,
+.helmet-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Extra info on click */
+
+.extra-info {
+  display: none;
+  font-size: 0.9rem;
+  color: #fff;
+  margin: 0.3rem 0;
+}
+
+.bike-card.open,
+.helmet-card.open {
+  transform: scale(1.05);
+  background-color: #f39c12;
+  color: #000;
+}
+
+.bike-card.open .extra-info,
+.helmet-card.open .extra-info {
+  display: block;
+}
+
+
+  /* Banner */
+
+.banner {
+  background: url("assets/banner.png") center/cover no-repeat;
+  padding: 6rem 1rem;
+  text-align: center;
+  position: relative;
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-content h2 {
+  color: #f39c12;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+
+   /* About */
+
+.about {
+  background: #111;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+
+  /* Contact */
+
+.contact {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 400px;
+  margin: auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 5px;
+  background: #1c1c1c;
+  color: white;
+}
+
+
+  /* Footer */
+  
+footer {
+  background: #0a0a0a;
+  text-align: center;
+  padding: 1rem;
+  color: #999;
+}
+
+/* Responsive Styles */
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: -100%;
+    flex-direction: column;
+    background: #f39c12;
+    width: 200px;
+    transition: right 0.3s;
+    padding: 1rem 0;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+/* Image Preview Popup */
+
+.preview-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* sabse upar rahega */
+}
+
+.preview-container img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease;
+}
+
+/* lose Button Fixed on Top Right */
+.preview-container .close-btn {
+  position: fixed;           /* fixed kiya taaki chhup na jaye */
+  top: 20px;                 /* thoda neeche from top */
+  right: 25px;               /* thoda left from right edge */
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 8px 12px;
+  border-radius: 50%;
+  z-index: 10000;            /* image ke upar rahe */
+  transition: 0.3s ease;
+}
+
+.preview-container .close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { 
+  opacity: 0;
+}
+  to { 
+  opacity: 1;
+  }
+}
